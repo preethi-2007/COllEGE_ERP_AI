@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student | College ERP{% endblock %}
+
+{% block content %}
+<h1>Add New Student</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="padding:0.75rem 1.25rem; background:#2b6cb0; color:#fff; border:none; border-radius:6px;">Save Student</button>
+</form>
+{% endblock %}

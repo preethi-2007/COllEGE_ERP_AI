@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Detail | College ERP{% endblock %}
+
+{% block content %}
+<h1>Student Detail</h1>
+<p><a href="{% url 'students:student_update' student.roll_number %}">Edit Student</a></p>
+<ul>
+    <li><strong>Roll Number:</strong> {{ student.roll_number }}</li>
+    <li><strong>Name:</strong> {{ student.full_name }}</li>
+    <li><strong>Email:</strong> {{ student.email }}</li>
+    <li><strong>Phone:</strong> {{ student.phone }}</li>
+    <li><strong>Department:</strong> {{ student.department }}</li>
+    <li><strong>Semester:</strong> {{ student.semester }}</li>
+    <li><strong>Section:</strong> {{ student.section }}</li>
+    <li><strong>Academic Year:</strong> {{ student.academic_year }}</li>
+    <li><strong>Admission Type:</strong> {{ student.admission_type }}</li>
+    <li><strong>CGPA:</strong> {{ student.cgpa }}</li>
+</ul>
+{% endblock %}

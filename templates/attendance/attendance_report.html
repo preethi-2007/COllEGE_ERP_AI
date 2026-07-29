@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance Report | College ERP{% endblock %}
+
+{% block content %}
+<h1>Attendance Report</h1>
+<p>Attendance sessions that have been recorded.</p>
+<p><a href="{% url 'attendance:mark_attendance' %}">Create new session</a></p>
+{% if sessions %}
+    <ul>
+        {% for session in sessions %}
+            <li>{{ session.date }} | {{ session.subject }} | {{ session.department }} Sem {{ session.semester }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No attendance sessions recorded yet.</p>
+{% endif %}
+{% endblock %}

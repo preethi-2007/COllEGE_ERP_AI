@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Fee Structures | College ERP{% endblock %}
+
+{% block content %}
+<h1>Fee Structures</h1>
+<p><a href="{% url 'fees:fee_status' %}">Add new fee structure</a></p>
+{% if fees %}
+    <ul>
+        {% for fee in fees %}
+            <li>{{ fee.academic_year }} | {{ fee.department }} Sem {{ fee.semester }} | {{ fee.fee_type }} | ₹{{ fee.amount }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No fee structures exist yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Faculty List | College ERP{% endblock %}
+
+{% block content %}
+<h1>Faculty List</h1>
+<p>Manage faculty records and assignments.</p>
+<p><a href="{% url 'faculty:faculty_add' %}">Add New Faculty</a></p>
+{% if faculty_list %}
+    <ul>
+        {% for faculty in faculty_list %}
+            <li>{{ faculty.full_name }} — {{ faculty.department }} ({{ faculty.designation }})</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No faculty members have been added yet.</p>
+{% endif %}
+{% endblock %}

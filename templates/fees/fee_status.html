@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Fee Status | College ERP{% endblock %}
+
+{% block content %}
+<h1>Fee Structure</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="padding:0.75rem 1.25rem; background:#2b6cb0; color:#fff; border:none; border-radius:6px;">Save Fee Structure</button>
+</form>
+<p><a href="{% url 'fees:fee_list' %}">View fee structures</a></p>
+{% endblock %}

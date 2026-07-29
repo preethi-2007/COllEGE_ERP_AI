@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Timetable Entries | College ERP{% endblock %}
+
+{% block content %}
+<h1>Timetable Entries</h1>
+<p><a href="{% url 'timetable:timetable' %}">Add timetable entry</a></p>
+{% if timetable_entries %}
+    <ul>
+        {% for entry in timetable_entries %}
+            <li>{{ entry.department }} Sem {{ entry.semester }} {{ entry.section }} | {{ entry.get_day_display }} | Period {{ entry.period.period_number }} | {{ entry.subject }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No timetable entries exist yet.</p>
+{% endif %}
+{% endblock %}

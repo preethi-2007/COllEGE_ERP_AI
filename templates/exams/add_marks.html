@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Exam | College ERP{% endblock %}
+
+{% block content %}
+<h1>Add Exam</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="padding:0.75rem 1.25rem; background:#2b6cb0; color:#fff; border:none; border-radius:6px;">Save Exam</button>
+</form>
+<p><a href="{% url 'exams:result' %}">View exam list</a></p>
+{% endblock %}

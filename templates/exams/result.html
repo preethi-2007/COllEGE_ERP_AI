@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Exam List | College ERP{% endblock %}
+
+{% block content %}
+<h1>Exam List</h1>
+<p>Review exams that have been created.</p>
+<p><a href="{% url 'exams:add_marks' %}">Create new exam</a></p>
+{% if exams %}
+    <ul>
+        {% for exam in exams %}
+            <li>{{ exam.title }} | {{ exam.subject }} | {{ exam.exam_date }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No exams have been created yet.</p>
+{% endif %}
+{% endblock %}

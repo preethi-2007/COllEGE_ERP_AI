@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Placement Drives | College ERP{% endblock %}
+
+{% block content %}
+<h1>Placement Drives</h1>
+<p>Review placement drive records.</p>
+<p><a href="{% url 'placement:predict' %}">Create new drive</a></p>
+{% if placement_drives %}
+    <ul>
+        {% for drive in placement_drives %}
+            <li>{{ drive.company.name }} | {{ drive.job_title }} | {{ drive.drive_date }} | {{ drive.status }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No placement drives have been created yet.</p>
+{% endif %}
+{% endblock %}

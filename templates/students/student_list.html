@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Student List | College ERP{% endblock %}
+
+{% block content %}
+<h1>Student List</h1>
+<p>View and manage all students here.</p>
+<p><a href="{% url 'students:student_add' %}">Add New Student</a></p>
+{% if students %}
+    <table style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="border-bottom:1px solid #ddd; padding:0.5rem;">Roll Number</th>
+                <th style="border-bottom:1px solid #ddd; padding:0.5rem;">Name</th>
+                <th style="border-bottom:1px solid #ddd; padding:0.5rem;">Department</th>
+                <th style="border-bottom:1px solid #ddd; padding:0.5rem;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for student in students %}
+            <tr>
+                <td style="border-bottom:1px solid #eee; padding:0.5rem;">{{ student.roll_number }}</td>
+                <td style="border-bottom:1px solid #eee; padding:0.5rem;">{{ student.full_name }}</td>
+                <td style="border-bottom:1px solid #eee; padding:0.5rem;">{{ student.department }}</td>
+                <td style="border-bottom:1px solid #eee; padding:0.5rem;"><a href="{% url 'students:student_detail' student.roll_number %}">View</a> | <a href="{% url 'students:student_update' student.roll_number %}">Edit</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No students have been added yet.</p>
+{% endif %}
+{% endblock %}
